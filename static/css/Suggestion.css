@@ -1,0 +1,854 @@
+/* =====================================================
+   YATRAVERSE AI
+   SUGGESTIONS PAGE
+===================================================== */
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8fbff,
+            #eef5ff
+        );
+
+    color: #172033;
+
+}
+
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.suggestion-navbar {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background:
+        rgba(5, 15, 30, 0.96);
+
+    backdrop-filter: blur(15px);
+
+    padding: 15px 0;
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.15);
+
+}
+
+
+.suggestion-navbar .container {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.brand {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+}
+
+
+.brand i {
+
+    margin-right: 8px;
+
+}
+
+
+.brand span {
+
+    color: #ff9933;
+
+}
+
+
+.nav-links {
+
+    display: flex;
+
+    gap: 25px;
+
+}
+
+
+.nav-links a {
+
+    color: #dce6f5;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+
+}
+
+
+.nav-links a:hover,
+.nav-links a.active {
+
+    color: #ff9933;
+
+}
+
+
+.nav-links i {
+
+    margin-right: 5px;
+
+}
+
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.suggestion-hero {
+
+    position: relative;
+
+    min-height: 390px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #071b34,
+            #123f62,
+            #176b75
+        );
+
+    overflow: hidden;
+
+}
+
+
+.suggestion-hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+
+    height: 500px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,153,51,0.12);
+
+    top: -250px;
+
+    right: -100px;
+
+}
+
+
+.suggestion-hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 400px;
+
+    height: 400px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(19,136,8,0.12);
+
+    bottom: -250px;
+
+    left: -100px;
+
+}
+
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 850px;
+
+    color: white;
+
+}
+
+
+.hero-icon {
+
+    width: 75px;
+
+    height: 75px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9933,
+            #ffb866
+        );
+
+    color: white;
+
+    font-size: 30px;
+
+    box-shadow:
+        0 15px 40px rgba(255,153,51,0.3);
+
+}
+
+
+.hero-content h1 {
+
+    margin-top: 25px;
+
+    font-size: clamp(35px, 5vw, 58px);
+
+    font-weight: 800;
+
+}
+
+
+.hero-content p {
+
+    margin: 20px auto;
+
+    max-width: 700px;
+
+    color: #dce9f5;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+}
+
+
+.destination-badge {
+
+    display: inline-block;
+
+    margin-top: 15px;
+
+    padding: 10px 20px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,0.12);
+
+    border:
+        1px solid rgba(255,255,255,0.2);
+
+    backdrop-filter: blur(10px);
+
+}
+
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.suggestions-container {
+
+    padding-top: 50px;
+
+    padding-bottom: 70px;
+
+}
+
+
+
+/* =====================================================
+   AI STATUS
+===================================================== */
+
+.ai-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 20px 25px;
+
+    margin-bottom: 35px;
+
+    background: white;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 35px rgba(30,60,90,0.08);
+
+    border-left:
+        5px solid #ff9933;
+
+}
+
+
+.status-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background:
+        #fff2e5;
+
+    color: #ff7a00;
+
+    font-size: 24px;
+
+}
+
+
+.ai-status strong {
+
+    font-size: 18px;
+
+}
+
+
+.ai-status p {
+
+    margin: 5px 0 0;
+
+    color: #697586;
+
+}
+
+
+
+/* =====================================================
+   SUGGESTION GRID
+===================================================== */
+
+.suggestion-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+
+}
+
+
+.suggestion-card {
+
+    background: white;
+
+    border-radius: 22px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 12px 35px rgba(30,60,90,0.08);
+
+    border:
+        1px solid #edf1f7;
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+
+    animation:
+        cardAppear 0.6s ease forwards;
+
+}
+
+
+.suggestion-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+        0 20px 45px rgba(30,60,90,0.14);
+
+}
+
+
+.card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.card-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 23px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef6ff,
+            #e5f3ff
+        );
+
+    color: #1769aa;
+
+}
+
+
+.card-header h3 {
+
+    margin: 0;
+
+    font-size: 21px;
+
+    font-weight: 750;
+
+}
+
+
+.card-body {
+
+    color: #536174;
+
+    line-height: 1.8;
+
+}
+
+
+.card-body strong {
+
+    color: #1b2a41;
+
+}
+
+
+.card-body ul {
+
+    padding-left: 20px;
+
+}
+
+
+.card-body li {
+
+    margin-bottom: 8px;
+
+}
+
+
+
+/* =====================================================
+   SPECIAL AI HIGHLIGHT
+===================================================== */
+
+.ai-highlight {
+
+    grid-column: 1 / -1;
+
+    background:
+        linear-gradient(
+            135deg,
+            #071b34,
+            #123f62
+        );
+
+    color: white;
+
+}
+
+
+.ai-highlight .card-header h3 {
+
+    color: white;
+
+}
+
+
+.ai-highlight .card-body {
+
+    color: #d8e4ef;
+
+}
+
+
+.ai-highlight .card-body strong {
+
+    color: #ffb866;
+
+}
+
+
+.ai-highlight .card-icon {
+
+    background:
+        rgba(255,255,255,0.12);
+
+    color: #ffb866;
+
+}
+
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.action-section {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 45px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.btn-primary-custom,
+.btn-secondary-custom {
+
+    border: none;
+
+    text-decoration: none;
+
+    padding: 13px 24px;
+
+    border-radius: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+
+.btn-primary-custom {
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9933,
+            #ff7a00
+        );
+
+    box-shadow:
+        0 10px 25px rgba(255,153,51,0.25);
+
+}
+
+
+.btn-secondary-custom {
+
+    color: #17324d;
+
+    background: white;
+
+    border:
+        1px solid #dbe4ef;
+
+}
+
+
+.btn-primary-custom:hover,
+.btn-secondary-custom:hover {
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-state {
+
+    max-width: 700px;
+
+    margin: 60px auto;
+
+    padding: 60px 35px;
+
+    text-align: center;
+
+    background: white;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 45px rgba(30,60,90,0.08);
+
+}
+
+
+.empty-icon {
+
+    width: 90px;
+
+    height: 90px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        #fff2e5;
+
+    color: #ff8a00;
+
+    font-size: 38px;
+
+}
+
+
+.empty-state h2 {
+
+    margin-top: 25px;
+
+    font-weight: 800;
+
+}
+
+
+.empty-state p {
+
+    margin:
+        15px auto 30px;
+
+    max-width: 550px;
+
+    color: #687789;
+
+    line-height: 1.7;
+
+}
+
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.suggestion-footer {
+
+    padding: 45px 0;
+
+    text-align: center;
+
+    background: #061526;
+
+    color: #d9e5f0;
+
+}
+
+
+.footer-brand {
+
+    color: white;
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+}
+
+
+.footer-brand i {
+
+    color: #ff9933;
+
+}
+
+
+.suggestion-footer p {
+
+    margin: 10px 0;
+
+}
+
+
+.suggestion-footer small {
+
+    color: #8093a8;
+
+}
+
+
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+
+@keyframes cardAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width: 900px) {
+
+    .suggestion-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .nav-links {
+
+        display: none;
+
+    }
+
+}
+
+
+@media(max-width: 576px) {
+
+    .suggestion-hero {
+
+        min-height: 450px;
+
+    }
+
+    .hero-content h1 {
+
+        font-size: 36px;
+
+    }
+
+    .hero-content p {
+
+        font-size: 16px;
+
+    }
+
+    .suggestions-container {
+
+        padding-top: 30px;
+
+    }
+
+}

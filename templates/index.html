@@ -1,0 +1,1300 @@
+{% extends "base.html" %}
+
+{% block title %}Home | YatraVerse {% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero-section">
+
+    <div class="overlay"></div>
+
+    <div class="container">
+
+        <div class="row align-items-center min-vh-100">
+
+            <!-- Left Side -->
+
+            <div class="col-lg-6 hero-content" data-aos="fade-right">
+
+                <span class="hero-tag">
+                     Explore Incredible India with AI
+                </span>
+
+                <h1 class="display-3 fw-bold mt-3">
+
+                    Discover India Beyond Destinations
+
+                </h1>
+
+                <p class="lead mt-4">
+
+                    YatraVerse creates personalized travel plans based on
+                    your interests, budget, travel style, Indian culture,
+                    festivals and hidden gems.
+
+                </p>
+
+                <div class="hero-buttons mt-4">
+
+                    <a href="#planner" class="btn btn-primary btn-lg me-3">
+
+                        <i class="fa-solid fa-route"></i>
+
+                        Plan My Journey
+
+                    </a>
+
+                    <a href="#destinations" class="btn btn-outline-light btn-lg">
+
+                        Explore Cities
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Right Side -->
+
+            <div class="col-lg-6" data-aos="fade-left">
+
+<div class="planner-card" id="planner">
+
+    <h3 class="text-center mb-4">
+        AI Trip Planner
+    </h3>
+
+    <form id="plannerForm">
+        <!-- Starting Location -->
+
+<div class="col-md-6 mb-4">
+
+    <label class="form-label">
+
+        <i class="fa-solid fa-location-crosshairs"></i>
+
+        Starting Location
+
+    </label>
+
+    <input
+        type="text"
+        class="form-control"
+        id="start_location"
+        placeholder="Example: Hyderabad"
+        required>
+
+</div>
+
+        <!-- Destination -->
+
+        <div class="mb-3">
+
+            <label for="destination" class="form-label">
+                Destination
+            </label>
+
+            <select
+                    id="destination"
+                    name="destination"
+                    class="form-select"
+                    required>
+
+                <option value="">Select Destination</option>
+
+                <option value="Jaipur">Jaipur</option>
+                <option value="Goa">Goa</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Ladakh">Ladakh</option>
+                <option value="Varanasi">Varanasi</option>
+                <option value="Mysore">Mysore</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Udaipur">Udaipur</option>
+                <option value="Rishikesh">Rishikesh</option>
+
+            </select>
+
+        </div>
+
+        <!-- Budget -->
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label for="budget" class="form-label">
+                    Budget
+                </label>
+
+                <select
+                        id="budget"
+                        name="budget"
+                        class="form-select"
+                        required>
+
+                    <option value="">Choose Budget</option>
+
+                    <option value="10000">₹10,000</option>
+                    <option value="20000">₹20,000</option>
+                    <option value="30000">₹30,000</option>
+                    <option value="50000">₹50,000+</option>
+
+                </select>
+
+            </div>
+
+            <!-- Duration -->
+
+            <div class="col-md-6 mb-3">
+
+                <label for="duration" class="form-label">
+                    Duration
+                </label>
+
+                <select
+                        id="duration"
+                        name="duration"
+                        class="form-select"
+                        required>
+
+                    <option value="">Select Days</option>
+
+                    <option value="2">2 Days</option>
+                    <option value="3">3 Days</option>
+                    <option value="5">5 Days</option>
+                    <option value="7">7 Days</option>
+                    <option value="10">10 Days</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- Travel Type -->
+
+        <div class="mb-3">
+
+            <label for="travel_type" class="form-label">
+
+                Travel Type
+
+            </label>
+
+            <select
+                    id="travel_type"
+                    name="travel_type"
+                    class="form-select"
+                    required>
+
+                <option value="">Select Travel Type</option>
+
+                <option value="Solo">Solo</option>
+                <option value="Family">Family</option>
+                <option value="Friends">Friends</option>
+                <option value="Couple">Couple</option>
+
+            </select>
+
+        </div>
+
+        <!-- Travel Date -->
+
+        <div class="mb-3">
+
+            <label for="travel_date" class="form-label">
+
+                Travel Date
+
+            </label>
+
+            <input
+                    type="date"
+                    id="travel_date"
+                    name="travel_date"
+                    class="form-control"
+                    required>
+
+        </div>
+
+        <!-- Interests -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+
+                Interests
+
+            </label>
+
+            <div class="interest-grid">
+
+                <label>
+                    <input
+                            type="checkbox"
+                            name="interests"
+                            value="Heritage">
+
+                    Heritage
+                </label>
+
+                <label>
+                    <input
+                            type="checkbox"
+                            name="interests"
+                            value="Food">
+
+                    Food
+                </label>
+
+                <label>
+                    <input
+                            type="checkbox"
+                            name="interests"
+                            value="Adventure">
+
+                    Adventure
+                </label>
+
+                <label>
+                    <input
+                            type="checkbox"
+                            name="interests"
+                            value="Beaches">
+
+                    Beaches
+                </label>
+
+                <label>
+                    <input
+                            type="checkbox"
+                            name="interests"
+                            value="Mountains">
+
+                    Mountains
+                </label>
+
+                <label>
+                    <input
+                            type="checkbox"
+                            name="interests"
+                            value="Festivals">
+
+                    Festivals
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- Button -->
+
+        <button
+                type="submit"
+                class="btn btn-warning w-100 btn-lg"
+                id="generateBtn">
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+            Generate Travel Plan
+
+        </button>
+
+    </form>
+
+</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= POPULAR DESTINATIONS ================= -->
+
+<section id="destinations" class="destinations-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5" data-aos="fade-up">
+
+            <h2 class="section-title">
+                Explore India's Top Destinations
+            </h2>
+
+            <p class="section-subtitle">
+                Discover heritage cities, beaches, mountains, spiritual places,
+                and unforgettable cultural experiences.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Jaipur -->
+
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in">
+
+                <div class="destination-card">
+
+                    <img src="{{ url_for('static', filename='images/jaipur.jpg') }}"
+                         class="img-fluid"
+                         alt="Jaipur">
+
+                    <div class="destination-content">
+
+                        <h4>Jaipur</h4>
+
+                        <p>
+
+                            Pink City filled with forts, palaces,
+                            heritage markets and royal cuisine.
+
+                        </p>
+
+                        <div class="destination-info">
+
+                            <span>
+                                <i class="fa-solid fa-location-dot"></i>
+                                Rajasthan
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-star"></i>
+                                4.9
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Goa -->
+
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+
+                <div class="destination-card">
+
+                    <img src="{{ url_for('static', filename='images/goa.jpg') }}"
+                         class="img-fluid"
+                         alt="Goa">
+
+                    <div class="destination-content">
+
+                        <h4>Goa</h4>
+
+                        <p>
+
+                            Beautiful beaches, nightlife,
+                            Portuguese heritage and seafood.
+
+                        </p>
+
+                        <div class="destination-info">
+
+                            <span>
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                Goa
+
+                            </span>
+
+                            <span>
+
+                                <i class="fa-solid fa-star"></i>
+
+                                4.8
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Kerala -->
+
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+
+                <div class="destination-card">
+
+                    <img src="{{ url_for('static', filename='images/kerala.jpg') }}"
+                         class="img-fluid"
+                         alt="Kerala">
+
+                    <div class="destination-content">
+
+                        <h4>Kerala</h4>
+
+                        <p>
+
+                            God's Own Country with backwaters,
+                            houseboats, Ayurveda and lush greenery.
+
+                        </p>
+
+                        <div class="destination-info">
+
+                            <span>
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                Kerala
+
+                            </span>
+
+                            <span>
+
+                                <i class="fa-solid fa-star"></i>
+
+                                4.9
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Ladakh -->
+
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in">
+
+                <div class="destination-card">
+
+                    <img src="{{ url_for('static', filename='images/ladakh.jpg') }}"
+                         class="img-fluid"
+                         alt="Ladakh">
+
+                    <div class="destination-content">
+
+                        <h4>Ladakh</h4>
+
+                        <p>
+
+                            Snow-capped mountains,
+                            monasteries and thrilling road trips.
+
+                        </p>
+
+                        <div class="destination-info">
+
+                            <span>
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                Ladakh
+
+                            </span>
+
+                            <span>
+
+                                <i class="fa-solid fa-star"></i>
+
+                                4.9
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Mysore -->
+
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+
+                <div class="destination-card">
+
+                    <img src="{{ url_for('static', filename='images/mysore.jpg') }}"
+                         class="img-fluid"
+                         alt="Mysore">
+
+                    <div class="destination-content">
+
+                        <h4>Mysore</h4>
+
+                        <p>
+
+                            Royal palaces,
+                            Dasara celebrations,
+                            sandalwood and silk.
+
+                        </p>
+
+                        <div class="destination-info">
+
+                            <span>
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                Karnataka
+
+                            </span>
+
+                            <span>
+
+                                <i class="fa-solid fa-star"></i>
+
+                                4.8
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Varanasi -->
+
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+
+                <div class="destination-card">
+
+                    <img src="{{ url_for('static', filename='images/varanasi.jpg') }}"
+                         class="img-fluid"
+                         alt="Varanasi">
+
+                    <div class="destination-content">
+
+                        <h4>Varanasi</h4>
+
+                        <p>
+
+                            One of the world's oldest cities,
+                            spiritual ghats and Ganga Aarti.
+
+                        </p>
+
+                        <div class="destination-info">
+
+                            <span>
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                Uttar Pradesh
+
+                            </span>
+
+                            <span>
+
+                                <i class="fa-solid fa-star"></i>
+
+                                4.9
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= WHY CHOOSE YATRAVERSE ================= -->
+
+<section class="features-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5" data-aos="fade-up">
+
+            <h2 class="section-title">
+                Why Choose YatraVerse ?
+            </h2>
+
+            <p class="section-subtitle">
+                More than a travel planner — your intelligent travel companion
+                for exploring India's culture, heritage, festivals and hidden gems.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- AI Planner -->
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-robot"></i>
+
+                    </div>
+
+                    <h4>AI Travel Planner</h4>
+
+                    <p>
+
+                        Generate personalized itineraries using Artificial
+                        Intelligence based on your preferences and travel style.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Culture -->
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-landmark"></i>
+
+                    </div>
+
+                    <h4>Culture Explorer</h4>
+
+                    <p>
+
+                        Learn about local traditions,
+                        festivals, languages, food,
+                        attire and customs before you travel.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Route -->
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-route"></i>
+
+                    </div>
+
+                    <h4>Smart Route Optimization</h4>
+
+                    <p>
+
+                        Visit more attractions while
+                        reducing travel time using
+                        intelligent route planning.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Budget -->
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                    </div>
+
+                    <h4>Budget Management</h4>
+
+                    <p>
+
+                        Track expenses,
+                        estimate trip costs
+                        and stay within your travel budget.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= STATISTICS ================= -->
+<section class="stats-section">
+
+    <div class="container">
+
+        <div class="row text-center">
+
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="zoom-in">
+
+                <h2 class="counter" data-target="100">0</h2>
+
+                <p>Indian Cities</p>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="100">
+
+                <h2 class="counter" data-target="500">0</h2>
+
+                <p>Hidden Gems</p>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="200">
+
+                <h2 class="counter" data-target="250">0</h2>
+
+                <p>Major Festivals</p>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="300">
+
+                <h2 class="counter" data-target="28">0</h2>
+
+                <p>States Covered</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section class="process-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5" data-aos="fade-up">
+
+            <h2 class="section-title">
+
+                Plan Your Journey in 4 Easy Steps
+
+            </h2>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-right">
+
+                <div class="step-card">
+
+                    <div class="step-number">
+
+                        1
+
+                    </div>
+
+                    <h4>
+
+                        Select Destination
+
+                    </h4>
+
+                    <p>
+
+                        Choose your dream destination
+                        anywhere in India.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up">
+
+                <div class="step-card">
+
+                    <div class="step-number">
+
+                        2
+
+                    </div>
+
+                    <h4>
+
+                        Enter Preferences
+
+                    </h4>
+
+                    <p>
+
+                        Budget,
+                        travel type,
+                        duration
+                        and interests.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up">
+
+                <div class="step-card">
+
+                    <div class="step-number">
+
+                        3
+
+                    </div>
+
+                    <h4>
+
+                        AI Generates Plan
+
+                    </h4>
+
+                    <p>
+
+                        Personalized itinerary,
+                        attractions,
+                        food and cultural recommendations.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-left">
+
+                <div class="step-card">
+
+                    <div class="step-number">
+
+                        4
+
+                    </div>
+
+                    <h4>
+
+                        Enjoy Your Journey
+
+                    </h4>
+
+                    <p>
+
+                        Save,
+                        download,
+                        share
+                        and begin exploring India.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CALL TO ACTION ================= -->
+
+<section class="cta-section">
+
+    <div class="container text-center">
+
+        <h2 data-aos="zoom-in">
+
+            Ready to Explore Incredible India?
+
+        </h2>
+
+        <p data-aos="fade-up">
+
+            Let Artificial Intelligence design
+            your perfect Indian adventure.
+
+        </p>
+
+        <a href="#planner"
+           class="btn btn-warning btn-lg mt-3">
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+            Start Planning Now
+
+        </a>
+
+    </div>
+
+</section>
+<!-- ================= INDIAN FESTIVALS ================= -->
+
+<section class="festival-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5" data-aos="fade-up">
+
+            <h2 class="section-title">
+
+                Celebrate India's Vibrant Festivals
+
+            </h2>
+
+            <p class="section-subtitle">
+
+                Experience the diversity of Indian traditions through its colorful festivals.
+
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in">
+
+                <div class="festival-card">
+
+                    <i class="fa-solid fa-burst fa-3x text-warning"></i>
+
+                    <h4>Diwali</h4>
+
+                    <p>
+
+                        Festival of Lights celebrated across India with lamps,
+                        fireworks and sweets.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+
+                <div class="festival-card">
+
+                    <i class="fa-solid fa-palette fa-3x text-danger"></i>
+
+                    <h4>Holi</h4>
+
+                    <p>
+
+                        India's famous festival of colors celebrated with joy,
+                        music and dance.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+
+                <div class="festival-card">
+
+                    <i class="fa-solid fa-drum fa-3x text-success"></i>
+
+                    <h4>Onam</h4>
+
+                    <p>
+
+                        Kerala's harvest festival featuring boat races,
+                        floral carpets and delicious feasts.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+
+                <div class="festival-card">
+
+                    <i class="fa-solid fa-om fa-3x text-primary"></i>
+
+                    <h4>Navratri</h4>
+
+                    <p>
+
+                        Nine nights of devotion, Garba dance,
+                        music and celebration.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LOCAL EXPERIENCES ================= -->
+
+<section class="experience-section py-5">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6" data-aos="fade-right">
+
+                <img src="{{ url_for('static', filename='images/hero.jpg') }}"
+                     class="img-fluid rounded shadow"
+                     alt="Indian Culture">
+
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-left">
+
+                <h2>
+
+                    Experience India Like a Local
+
+                </h2>
+
+                <p>
+
+                    Discover authentic food,
+                    local markets,
+                    traditional arts,
+                    hidden villages,
+                    cultural performances,
+                    wildlife adventures
+                    and historical monuments.
+
+                </p>
+
+                <ul class="experience-list">
+
+                    <li><i class="fa-solid fa-check"></i> Local Cuisine</li>
+
+                    <li><i class="fa-solid fa-check"></i> Heritage Walks</li>
+
+                    <li><i class="fa-solid fa-check"></i> Hidden Gems</li>
+
+                    <li><i class="fa-solid fa-check"></i> Festival Calendar</li>
+
+                    <li><i class="fa-solid fa-check"></i> Traditional Shopping</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= TESTIMONIALS ================= -->
+
+<section class="testimonial-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2>
+
+                What Travelers Say
+
+            </h2>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-4">
+
+                <div class="testimonial-card">
+
+                    <h5>
+
+                        ⭐⭐⭐⭐⭐
+
+                    </h5>
+
+                    <p>
+
+                        "YatraVerse AI planned my Rajasthan trip perfectly.
+                        The hidden places were amazing."
+
+                    </p>
+
+                    <strong>
+
+                        — Murali Bandaru
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="testimonial-card">
+
+                    <h5>
+
+                        ⭐⭐⭐⭐⭐
+
+                    </h5>
+
+                    <p>
+
+                        "Loved the cultural recommendations.
+                        It felt like traveling with a local guide."
+
+                    </p>
+
+                    <strong>
+
+                        — Prasanna
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="testimonial-card">
+
+                    <h5>
+
+                        ⭐⭐⭐⭐⭐
+
+                    </h5>
+
+                    <p>
+
+                        "Budget planning and AI itinerary
+                        saved both money and time."
+
+                    </p>
+
+                    <strong>
+
+                        — Pranav Yaparthi
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= NEWSLETTER ================= -->
+
+<section class="newsletter-section py-5">
+
+    <div class="container text-center">
+
+        <h2>
+
+            Stay Updated
+
+        </h2>
+
+        <p>
+
+            Receive travel tips,
+            festival alerts,
+            exclusive destinations
+            and AI travel updates.
+
+        </p>
+
+        <form class="newsletter-form mt-4">
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-5">
+
+                    <input
+                            type="email"
+                            class="form-control form-control-lg"
+                            placeholder="Enter your email">
+
+                </div>
+
+                <div class="col-lg-2">
+
+                    <button
+                            class="btn btn-warning btn-lg w-100">
+
+                        Subscribe
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

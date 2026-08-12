@@ -1,0 +1,392 @@
+{% extends "base.html" %}
+
+{% block title %}Budget Planner | YatraVerse {% endblock %}
+
+{% block content %}
+
+<section class="container py-5 mt-5">
+
+{% if budget_data %}
+
+<div class="text-center mb-5">
+
+    <h1 class="fw-bold">
+        💰 Smart Budget Planner
+    </h1>
+
+    <p class="text-muted">
+        AI Generated Budget Analysis for your Trip
+    </p>
+
+</div>
+
+<!-- Summary Cards -->
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <i class="fa-solid fa-location-dot fa-2x text-danger mb-3"></i>
+
+            <h6 class="text-muted">Destination</h6>
+
+            <h4>{{ destination }}</h4>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <i class="fa-solid fa-wallet fa-2x text-success mb-3"></i>
+
+            <h6 class="text-muted">Total Budget</h6>
+
+            <h3>₹{{ budget_data.total_budget }}</h3>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <i class="fa-solid fa-calendar-days fa-2x text-primary mb-3"></i>
+
+            <h6 class="text-muted">Daily Budget</h6>
+
+            <h3>₹{{ budget_data.daily_budget }}</h3>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <i class="fa-solid fa-piggy-bank fa-2x text-warning mb-3"></i>
+
+            <h6 class="text-muted">Remaining</h6>
+
+            <h3>₹{{ budget_data.remaining }}</h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+<h2 class="text-center mb-4">
+
+    Budget Distribution
+
+</h2>
+
+<div class="row g-4">
+        <!-- Accommodation -->
+
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <i class="fa-solid fa-hotel fa-2x text-primary mb-3"></i>
+
+            <h5>Accommodation</h5>
+
+            <h3>₹{{ budget_data.hotel }}</h3>
+
+        </div>
+
+    </div>
+
+    <!-- Food -->
+
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <i class="fa-solid fa-utensils fa-2x text-danger mb-3"></i>
+
+            <h5>Food</h5>
+
+            <h3>₹{{ budget_data.food }}</h3>
+
+        </div>
+
+    </div>
+
+    <!-- Transport -->
+
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <i class="fa-solid fa-bus fa-2x text-success mb-3"></i>
+
+            <h5>Transport</h5>
+
+            <h3>₹{{ budget_data.transport }}</h3>
+
+        </div>
+
+    </div>
+
+    <!-- Sightseeing -->
+
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <i class="fa-solid fa-camera fa-2x text-warning mb-3"></i>
+
+            <h5>Sightseeing</h5>
+
+            <h3>₹{{ budget_data.sightseeing }}</h3>
+
+        </div>
+
+    </div>
+
+    <!-- Shopping -->
+
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <i class="fa-solid fa-bag-shopping fa-2x text-info mb-3"></i>
+
+            <h5>Shopping</h5>
+
+            <h3>₹{{ budget_data.shopping }}</h3>
+
+        </div>
+
+    </div>
+
+    <!-- Emergency -->
+
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 text-center p-4 h-100">
+
+            <i class="fa-solid fa-kit-medical fa-2x text-secondary mb-3"></i>
+
+            <h5>Emergency</h5>
+
+            <h3>₹{{ budget_data.emergency }}</h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= AI Tips ========================= -->
+
+<div class="card shadow border-0 rounded-4 mt-5">
+
+    <div class="card-body">
+
+        <h3 class="mb-4">
+
+            💡 AI Budget Tips
+
+        </h3>
+
+        <ul class="list-group list-group-flush">
+
+            {% for tip in budget_data.tips %}
+
+            <li class="list-group-item">
+
+                <i class="fa-solid fa-circle-check text-success me-2"></i>
+
+                {{ tip }}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- ========================= Charts ========================= -->
+
+<div class="row mt-5">
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-body">
+
+                <h4 class="text-center mb-3">
+
+                    Budget Distribution
+
+                </h4>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-body">
+
+                <h4 class="text-center mb-3">
+
+                    Expense Comparison
+
+                </h4>
+
+                <canvas id="barChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+    {% else %}
+
+<div class="text-center py-5">
+
+    <i class="fa-solid fa-wallet fa-5x text-warning mb-4"></i>
+
+    <h2>No Budget Available</h2>
+
+    <p class="text-muted">
+
+        Please generate a trip plan first.
+
+    </p>
+
+    <a href="/" class="btn btn-primary">
+
+        Generate Trip
+
+    </a>
+
+</div>
+
+{% endif %}
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% if budget_data %}
+
+<script>
+
+// ==============================
+// PIE CHART
+// ==============================
+
+const pieCtx = document.getElementById("pieChart");
+
+new Chart(pieCtx, {
+
+    type: "pie",
+
+    data: {
+
+        labels: {{ budget_data["pie_chart"]["labels"] | tojson }}
+
+        datasets: [{
+
+            data: {{ budget_data["pie_chart"]["values"] | tojson }}
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                position: "bottom"
+
+            }
+
+        }
+
+    }
+
+});
+
+
+// ==============================
+// BAR CHART
+// ==============================
+
+const barCtx = document.getElementById("barChart");
+
+new Chart(barCtx, {
+
+    type: "bar",
+
+    data: {
+
+        labels: {{ budget_data["bar_chart"]["labels"] | tojson }}
+
+        datasets: [{
+
+            label: "Amount (₹)",
+
+            data: {{ budget_data["bar_chart"]["values"] | tojson }}
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endif %}
+
+{% endblock %}

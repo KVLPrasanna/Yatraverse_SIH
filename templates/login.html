@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Login | YatraVerse AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="login-card">
+
+    <h1>🌍 YatraVerse AI</h1>
+
+    <p>Your AI Travel Companion</p>
+
+    <input
+        type="text"
+        id="name"
+        placeholder="Your Name">
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Email">
+
+    <input
+        type="text"
+        id="city"
+        placeholder="Current City">
+
+    <button id="loginBtn">
+
+        ✈ Start Journey
+
+    </button>
+
+</div>
+
+<img
+    src="{{ url_for('static', filename='images/airplane.png') }}"
+    id="plane">
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+
+</body>
+
+</html>

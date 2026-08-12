@@ -1,0 +1,280 @@
+
+{% extends "base.html" %}
+
+{% block title %}Optimized Routes | YatraVerse AI{% endblock %}
+
+{% block content %}
+
+<section class="container py-5 mt-5">
+
+{% if route_data %}
+
+<div class="text-center mb-5">
+
+    <h1 class="fw-bold">
+        🛣 AI Optimized Route
+    </h1>
+
+    <p class="text-muted">
+        Smartest route generated using AI optimization
+    </p>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0 rounded-4 p-4 text-center">
+
+            <i class="fa-solid fa-location-dot fa-2x text-danger mb-3"></i>
+
+            <h6>Destination</h6>
+
+            <h4>{{ route_data.destination }}</h4>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0 rounded-4 p-4 text-center">
+
+            <i class="fa-solid fa-road fa-2x text-primary mb-3"></i>
+
+            <h6>Distance</h6>
+
+            <h4>{{ route_data.distance }}</h4>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0 rounded-4 p-4 text-center">
+
+            <i class="fa-solid fa-clock fa-2x text-success mb-3"></i>
+
+            <h6>Travel Time</h6>
+
+            <h4>{{ route_data.duration }}</h4>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-0 rounded-4 p-4 text-center">
+
+            <i class="fa-solid fa-car fa-2x text-warning mb-3"></i>
+
+            <h6>Best Transport</h6>
+
+            <h4>{{ route_data.transport }}</h4>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<div class="card shadow border-0 rounded-4 h-100">
+
+<div class="card-body">
+
+<h3 class="mb-4">
+📍 Route Details
+</h3>
+
+<table class="table">
+
+<tr>
+
+<th>Starting Point</th>
+
+<td>{{ route_data.start }}</td>
+
+</tr>
+
+<tr>
+
+<th>Destination</th>
+
+<td>{{ route_data.destination }}</td>
+
+</tr>
+
+<tr>
+
+<th>Road Distance</th>
+
+<td>{{ route_data.distance }}</td>
+
+</tr>
+
+<tr>
+
+<th>Estimated Time</th>
+
+<td>{{ route_data.duration }}</td>
+
+</tr>
+
+<tr>
+
+<th>Fuel Cost</th>
+
+<td>₹{{ route_data.fuel_cost }}</td>
+
+</tr>
+
+<tr>
+
+<th>Carbon Emission</th>
+
+<td>{{ route_data.carbon }}</td>
+
+</tr>
+
+<tr>
+
+<th>Optimization Score</th>
+
+<td>{{ route_data.score }}/100</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card shadow border-0 rounded-4 h-100">
+
+<div class="card-body">
+
+<h3 class="mb-4">
+
+⭐ Route Highlights
+
+</h3>
+
+<ul class="list-group list-group-flush">
+
+{% for place in route_data.highlights %}
+
+<li class="list-group-item">
+
+<i class="fa-solid fa-location-pin text-danger me-2"></i>
+
+{{ place }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<div class="card shadow border-0 rounded-4">
+
+<div class="card-body">
+
+<h3 class="mb-4">
+
+🛑 Suggested Stops
+
+</h3>
+
+<div class="row">
+
+{% for stop in route_data.stops %}
+
+<div class="col-md-4 mb-3">
+
+<div class="border rounded-4 p-3 text-center">
+
+<i class="fa-solid fa-mountain-city fa-2x text-success mb-3"></i>
+
+<h5>{{ stop }}</h5>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+<div class="text-center mt-5">
+
+<a
+
+target="_blank"
+
+href="https://www.google.com/maps/search/{{ route_data.destination }}"
+
+class="btn btn-success btn-lg">
+
+<i class="fa-solid fa-map-location-dot"></i>
+
+Open in Google Maps
+
+</a>
+
+</div>
+
+{% else %}
+
+<div class="text-center py-5">
+
+<i class="fa-solid fa-route fa-5x text-secondary mb-4"></i>
+
+<h2>No Route Available</h2>
+
+<p class="text-muted">
+
+Generate a trip first to view the optimized route.
+
+</p>
+
+<a href="/" class="btn btn-primary">
+
+Generate Trip
+
+</a>
+
+</div>
+
+{% endif %}
+
+</section>
+
+{% endblock %}
