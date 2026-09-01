@@ -35,7 +35,7 @@ def initialize_database():
 
     connection.close()
 
-    print("✅ Database Initialized")
+    print("Database Initialized successfully.")
 def save_trip(trip, itinerary):
 
     connection = get_connection()

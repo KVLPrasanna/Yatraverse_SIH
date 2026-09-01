@@ -22,7 +22,7 @@ class GeminiService:
             api_key=api_key
         )
 
-        self.model = "gemini-3.5-flash"
+        self.model = "gemini-1.5-flash"
 
     def generate_itinerary(self, prompt):
 
